@@ -1,0 +1,81 @@
+@startuml 03-ia-ennemis
+title IA des ennemis (patterns Strategy, Factory, State)
+hide empty members
+
+interface EnemyBehavior <<Strategy>> {
+  + chooseMove(self, allies, random) : EnemyMove
+}
+class DritosBehavior
+class MramenBehavior
+class FiglinBehavior
+class TrollBehavior {
+  - phase : TrollPhase
+  - lastMove : EnemyMove
+  + getPhase(self : Enemy) : TrollPhase
+}
+
+interface TrollPhase <<State>> {
+  + chooseMove(lastMove, aliveFiglins, random) : EnemyMove
+  + canBeImprisoned() : boolean
+}
+class PhaseOne {
+  + canBeImprisoned() : true
+}
+class PhaseTwo {
+  - hasSummoned : boolean
+  + canBeImprisoned() : false
+}
+
+class "EnemyWheel<T>" as EnemyWheel {
+  + add(option : T, weight : double)
+  + spin(random, excluded) : T
+}
+class EnemyMove <<record>> {
+  name : String
+  type : MoveType
+  value : int
+}
+
+class EnemyFactory <<Factory>> {
+  + {static} createEncounter(node : int) : List<EnemyUnit>
+  + {static} createFiglin() : EnemyUnit
+}
+class EnemyUnit <<record>> {
+  enemy : Enemy
+  behavior : EnemyBehavior
+}
+
+EnemyBehavior <|.. DritosBehavior
+EnemyBehavior <|.. MramenBehavior
+EnemyBehavior <|.. TrollBehavior
+EnemyBehavior <|.. FiglinBehavior
+
+TrollBehavior --> TrollPhase : phase en cours
+TrollPhase <|.. PhaseOne
+TrollPhase <|.. PhaseTwo
+
+DritosBehavior --> EnemyWheel
+MramenBehavior --> EnemyWheel
+PhaseOne --> EnemyWheel
+PhaseTwo --> EnemyWheel
+EnemyBehavior ..> EnemyMove : choisit
+
+EnemyFactory ..> EnemyUnit : crée
+EnemyUnit --> EnemyBehavior : cerveau
+
+note left of EnemyBehavior
+  **Strategy** : chaque ennemi
+  choisit son coup à sa façon.
+end note
+
+note right of EnemyFactory
+  **Factory** : crée les ennemis
+  de chaque nœud et les Figlins.
+end note
+
+note bottom of TrollPhase
+  **State** : TrollBehavior délègue le choix
+  à la phase en cours. Sous 35 PV, il remplace
+  PhaseOne par PhaseTwo, une seule fois.
+end note
+@enduml

@@ -1,0 +1,37 @@
+@startuml 04-tour-de-combat
+title Déroulement d'un combat
+
+start
+
+repeat
+  :Le joueur choisit une action
+  pour chaque héros vivant;
+  :L'IA choisit le coup de chaque
+  ennemi vivant (sans voir les choix du joueur);
+  :Exécuter les actions prioritaires
+  (Réanimation céleste, Flamme ardente,
+  Mur de flammes, Prison de flammes);
+  :Lancer la pièce;
+
+  if (Couleur ?) then (Rouge)
+    :Les ennemis jouent;
+    :Puis les héros jouent;
+  else (Bleu)
+    :Les héros jouent;
+    :Puis les ennemis jouent;
+  endif
+
+  :Fin de tour : Cascade de sauce,
+  boucliers et effets retirés,
+  temps de recharge -1 tour;
+repeat while (Il reste au moins un héros\net au moins un ennemi debout ?) is (oui) not (non)
+
+if (Tous les ennemis sont vaincus ?) then (oui)
+  :Victoire;
+  stop
+else (non : tous les héros sont K.O.)
+  :Défaite;
+  stop
+endif
+
+@enduml

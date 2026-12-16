@@ -1,0 +1,45 @@
+@startuml 09-execution-action
+start
+if (Acteur K.O. ou en Prison de flammes ? (canAct)) then (oui)
+  :Action annulée;
+  stop
+else (non)
+endif
+if (Action devenue impossible ? (isCancelled)) then (oui)
+  note right
+    Cible déjà K.O. (sauf Réanimation céleste),
+    plus assez de PC, compétence en recharge,
+    ou Prison de flammes sur le Troll en phase 2
+  end note
+  :Action annulée, rien n'est dépensé
+  et la view ne l'affiche pas;
+  stop
+else (non)
+endif
+switch (Type d'action ?)
+case (Attaque)
+  :3 dégâts de base;
+case (Compétence)
+  :Dépenser les PC (spendPc);
+  :Lancer le temps de recharge
+  (en tours);
+case (Potion)
+  :PV ou PC remis au maximum
+  (une potion de chaque par combat);
+case (Coup ennemi)
+  :Valeur du coup choisi par l'IA
+  (le x1,5 de la phase 2 est déjà inclus);
+endswitch
+if (L'action inflige des dégâts ?) then (oui)
+  :Appliquer les effets de l'attaquant
+  (Cri strident : -3) (modifyOutgoingDamage);
+  :Le bouclier absorbe d'abord,
+  puis les PV baissent, jamais sous 0 (takeDamage);
+else (non)
+  :Soin plafonné aux PV max, bouclier
+  (le plus fort est gardé) ou autre effet;
+endif
+:Battle prévient les listeners
+(onActionExecuted);
+stop
+@enduml
