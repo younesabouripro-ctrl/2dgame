@@ -5,7 +5,7 @@ RPG au tour par tour en Java, réalisé pour le projet EPITECH **2D Game**.
 Le Chef, le Sorcier fou et le Dragon traversent la Forêt sombre de réglisse pour reprendre
 **le K**, le livre de recettes légendaire volé par le Troll de Voralf.
 
-    ## Le jeu
+## Le jeu
 
 - **3 héros** aux rôles différents : soigneur, tank à boucliers, dégâts.
 - **Combats au tour par tour** : actions prioritaires, puis une pièce décide qui joue en premier.
